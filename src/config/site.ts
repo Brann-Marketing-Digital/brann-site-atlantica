@@ -32,7 +32,7 @@ export interface AppLink {
 export interface SiteConfig {
   name: string;
   description: string;
-  /** Domínio final, sem barra no fim. Ainda não definido: preencher ao publicar. */
+  /** Domínio final, sem barra no fim. Igual ao `site` do astro.config.mjs. */
   url: string;
   locale: string;
   contact: {
@@ -54,7 +54,7 @@ export const site: SiteConfig = {
   name: "Atlântica Proteção Veicular",
   description:
     "Atlântica Proteção Veicular: proteção a partir de R$ 89,90, sem taxa de adesão ou vistoria. Seja um associado!",
-  url: "https://exemplo.com.br",
+  url: "https://atlanticaprotecaoveicular.com.br",
   locale: "pt-BR",
   contact: {
     phone: "(47) 3311-5454",
@@ -112,7 +112,8 @@ export const site: SiteConfig = {
   ],
 };
 
-// `base` do Astro, sem barra no fim: "" na raiz, "/brann-site-atlantica" no GitHub Pages.
+// `base` do Astro, sem barra no fim. Hoje o site fica na raiz (""); os helpers seguem
+// valendo caso ele volte a ser servido num subcaminho.
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 /** Prefixa um caminho interno (ex.: "/blog") com o `base` do site. */

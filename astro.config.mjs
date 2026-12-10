@@ -3,14 +3,10 @@ import icon from "astro-icon";
 
 import tailwindcss from "@tailwindcss/vite";
 
-// Site 100% estático (sem adapter).
-// No GitHub Actions (deploy do GitHub Pages) o site fica em /brann-site-atlantica/;
-// localmente e no Cloudflare, na raiz. Com domínio próprio, troque `site` e remova `base`.
-const githubPages = process.env.GITHUB_ACTIONS === "true";
-
+// Site 100% estático (sem adapter), publicado no GitHub Pages com domínio próprio, na raiz.
+// Se o domínio mudar, atualize `site` aqui e `url` em src/config/site.ts.
 export default defineConfig({
-  site: githubPages ? "https://brann-marketing-digital.github.io" : undefined,
-  base: githubPages ? "/brann-site-atlantica" : undefined,
+  site: "https://atlanticaprotecaoveicular.com.br",
 
   integrations: [icon()],
 
